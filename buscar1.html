@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Nosifer&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="stylee.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Registro</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <h2>Buscar Registro</h2>
+    <form id="formBuscar" method="post">
+        <label for="folio">Folio:</label>
+        <input type="text" id="folio" name="folio_php" placeholder="Ingresa el folio" required>
+        <input type="submit" value="Buscar">
+    </form>
+
+    <br><br>
+
+    <form id="formEditar" method="post" action="editar.php">
+        <label for="txt_folio">Folio: </label>
+        <input type="text" name="folio_php" id="txt_folio" required readonly><br>
+
+        <label for="txt_sill">No. CTL S.I.L: </label>
+        <input type="text" name="sill_php" id="txt_sill" required><br>
+
+        <label for="txt_serie">No. de Serie: </label>
+        <input type="text" name="serie_php" id="txt_serie" required><br>
+
+        <label for="txt_falla">Falla Reportada: </label>
+        <input type="text" name="falla_php" id="txt_falla" required><br>
+
+        <label for="txt_uu">UU. II. DD. a que Pertenece: </label>
+        <input type="text" name="uu_php" id="txt_uu" required><br>
+
+        <label for="txt_fecha">Fecha de Entrada: </label>
+        <input type="text" name="fecha_php" id="txt_fecha" required><br>
+
+        <label for="txt_equipo">Equipo: </label>
+        <input type="text" name="equipo_php" id="txt_equipo" required><br>
+
+        <label for="txt_marca">Marca: </label>
+        <input type="text" name="marca_php" id="txt_marca" required><br>
+
+        <label for="txt_modelo">Modelo: </label>
+        <input type="text" name="modelo_php" id="txt_modelo" required><br>
+
+        <label for="txt_situacion">Situación: </label>
+        <input type="text" name="situacion_php" id="txt_situacion" required><br><br>
+
+        <!-- Selector de DOC. MANTTO -->
+<strong>DOC. MANTTO:</strong>
+<select name="oficioR_php" id="select_oficio" required>
+    <option value=""></option>  <!-- Opción para seleccionar -->
+    <option value="OFICIO">OFICIO</option>
+    <option value="TARJETA">TARJETA</option>
+    <option value="C.E.I.">C.E.I.</option>
+    <option value="F.C.A">F.C.A</option>
+</select>
+
+<br><br>
+
+<label for="txt_info_seleccionada">Información seleccionada:</label>
+<input type="text" id="txt_info_seleccionada" name="select_oficio" readonly><br><br>
+
+        <label for="txt_oficio">No. Oficio: </label>
+        <input type="text" name="oficio_php" id="txt_oficio" required><br>
+
+        <label for="txt_fecha_oficio">Fecha Oficio: </label>
+        <input type="text" name="fecha_oficio_php" id="txt_fecha_oficio" required><br><br>
+
+        <label for="txt_observacion">Observaciónes:</label>
+        <input type="text" class="observacion" name="observacion_php" id="txt_observacion" placeholder="observacion" required>
+        <br><br>
+
+        <center><h2>Piezas utilizadas</h2></center><br>
+        <label for="txt_piezas">Cantidad de piezas:</label>
+        <input type="text" name="piezas_php" id="txt_piezas" placeholder="Refacciones realizadas" required>
+        <br>
+        <label for="txt_descripcion">Descripcion:</label>
+        <input type="text" name="desc_php" id="txt_descripcion" placeholder="Descripcion" required>
+        <br>
+        <label for="txt_parte">Num de parte:</label>
+        <input type="text" name="parte_php" id="txt_parte" placeholder="Num de parte" required>
+        <br>
+        <label for="txt_num_serie">Num de serie:</label>
+        <input type="text" name="num_serie_php" id="txt_num_serie" placeholder="Numero de serie" required>
+        <br>
+        <label for="txt_reparacion">Actividades realizadas:</label>
+        <input type="text" name="reparacion_php" id="txt_reparacion" placeholder="reparacion" required><br>
+
+        <label for="txt_fecha_termino">Fecha de Terminacion:</label>
+        <input type="text" name="termino_php" id="txt_fecha_termino" placeholder="fecha termino" required><br>
+
+        <label for="txt_responsable">Responsable de la reparacion:</label>
+        <input type="text" name="responsable_php" id="txt_responsable" placeholder="Responsable" required><br>
+
+        <label for="txt_verificacion_area">Responsable de la verificacion:</label>
+        <input type="text" name="verificacion_php" id="txt_verificacion_area" placeholder="Responsable de la verificacion" required><br><br>
+
+        
+        <li><a href="SEDENA.HTML">Inicio</a></li>
+        <br>
+
+        <input type="submit" value="Guardar cambios">
+    </form>
+
+    <!-- Botón para eliminar el registro -->
+<script>
+    document.getElementById("formBuscar").addEventListener("submit", function (event) {
+    event.preventDefault(); // Evitar el envío del formulario por defecto
+
+    const folio = document.getElementById("folio").value;
+
+    // Realizar una solicitud fetch para obtener los datos del folio
+    fetch("buscar_registro.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `folio_php=${folio}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.exito) {
+            // Llenar los campos del formulario con los datos recibidos
+            document.getElementById("txt_folio").value = data.folio;
+            document.getElementById("txt_sill").value = data.sill;
+            document.getElementById("txt_serie").value = data.serie;
+            document.getElementById("txt_falla").value = data.falla;
+            document.getElementById("txt_uu").value = data.uu;
+            document.getElementById("txt_fecha").value = data.fecha;
+            document.getElementById("txt_equipo").value = data.equipo;
+            document.getElementById("txt_marca").value = data.marca;
+            document.getElementById("txt_modelo").value = data.modelo;
+            document.getElementById("txt_situacion").value = data.situacion;
+            document.getElementById("select_oficio").value = data.oficio;
+            document.getElementById("txt_oficio").value = data.noOficio;
+            document.getElementById("txt_fecha_oficio").value = data.fechaOficio;
+            document.getElementById("txt_observacion").value = data.observacion;
+            document.getElementById("txt_piezas").value = data.piezas;
+            document.getElementById("txt_descripcion").value = data.descripcion;
+            document.getElementById("txt_parte").value = data.parte;
+            document.getElementById("txt_num_serie").value = data.num_serie;
+            document.getElementById("txt_reparacion").value = data.reparacion;
+            document.getElementById("txt_fecha_termino").value = data.fechaTermino;
+            document.getElementById("txt_responsable").value = data.responsable;
+            document.getElementById("txt_verificacion_area").value = data.verificacion;
+
+            // Actualizar el campo de texto con la opción seleccionada en el select
+            document.getElementById("txt_info_seleccionada").value = data.oficio;
+
+            // Mostrar una alerta de éxito
+            Swal.fire({
+                title: "Éxito",
+                text: "Registro encontrado y cargado correctamente.",
+                icon: "success",
+                confirmButtonText: "Aceptar"
+            });
+        } else {
+            // Mostrar una alerta de error si no se encuentra el registro
+            Swal.fire({
+                title: "Error",
+                text: "No se encontró un registro con ese folio.",
+                icon: "error",
+                confirmButtonText: "Intentar de nuevo"
+            });
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        Swal.fire({
+            title: "Error",
+            text: "Hubo un error en la búsqueda. Intenta de nuevo.",
+            icon: "error",
+            confirmButtonText: "Aceptar"
+        });
+    });
+});
+
+</script>
+   
+</body>
+</html>

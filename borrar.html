@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Nosifer&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Borrar registro</title>
+    <link rel="stylesheet" href="stylee.css">
+        <link rel="icon" href="EmblemaMexico.png">
+
+    <script type="text/javascript"> 
+        // Event Listener para cargar la función cuando la página se carga
+        addEvent(window, 'load', cargar, false);
+
+        function addEvent(ele, eve, fun, cap) {
+            if (window.attachEvent)
+                ele.attachEvent('on' + eve, fun);
+            else
+                ele.addEventListener(eve, fun, cap);
+        }
+
+        function cargar() {
+            // Obtener elementos del DOM
+            var sal = document.getElementById("bt_sal");
+            addEvent(sal, 'click', enviarDatos, false);       
+        }
+
+        function enviarDatos() {
+            // Al hacer clic en el botón, enviamos el formulario
+            document.getElementById("frm_sal").submit();
+        }
+    </script>
+</head>
+<body>
+    <form id="frm_sal" method="post" action="borrar.php">
+        <label for="txt_sill">Ingrese el sill del equipo:</label><br>
+        <input type="text" id="txt_sill" name="sill_php" placeholder="Ingrese el sill del equipo"><br>
+         <br>
+        <input type="button" id="bt_sal" value="Borrar registro"><br>
+        <br>
+        <li><a href="SEDENA.HTML">Regresar</a></li>
+    </form>
+</body>
+</html>

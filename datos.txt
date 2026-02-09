@@ -1,0 +1,105 @@
+promedios = pd.Series([95.4,89.15,100.0,92.8],index=["marzo","abril","mayo","junio"])
+
+calificaciones = pd.Series({"alumno":["Rafael","Benjamin","Jose","Briseida","Angel","Ricardo","Emiliano","Emanuel","Jose","Edgar"], "cuaderno":[8,8,8,7,8,8,8,8,8,8], "participaciones":[0.6,0,0.2,0.2,0,0,0.2,0.2,0,0], "examen":[1.2,0.9,0.6,0.9,1.5,1.5,0,1.5,1.5,0], "proyecto":[3,3,3,3,3,3,3,3,3,3], "asistenncia":[1,1,1,1,1,1,1,1,1,1], "matricula":["22302001","22302124","23102010","22302098","21302028","22302020","23102037","22302158","22302156","23201444"]})
+
+CREACION DEL DICCIONARIO
+
+//datos definidos en un diccionario en clave-valor
+calificaciones = {'Primer parcial':90,'Segundo parcial':80,'Tercer parcial':100}
+
+//convertirlo en una Serie donde las claves del diccionario se convierten en las etiquetas de la Serie:
+Serie_calificaciones = pd.Series(calificaciones)
+print(Serie_calificaciones)
+
+CONVERSION DE Serie a Diccionario
+Cal_parciales = pd.Series(calificaciones) 
+Cal_parciales.to_dict()
+
+CREANDO SERIES A PARTIR DE UN DICCIONARIO
+datos = {2020 : 1500, 2021 : 1000, 2022 : 1250, 2023 : 700, 2024 : 2000, 2025 : 3000}
+ingresos = pd.Series(datos)
+ingresos.to_dict()
+
+DANDO NOMBRE A LA SERIE
+serie.name = 'Calificaciones'
+serie.index.name = 'Semestre' -> para el indice
+
+promedios.name = 'PROMEDIOS'
+promedios.index.name = 'Promedios'
+
+
+
+//////////////////////////////////////////////////////////////////////////////////
+PRACTICA
+1. Dias_semana = pd.Series([1,2,3,4,5,6,7], index=["Lunes","Martes","Miercoles","Jueves","Viernes","Sabado","Domingo"])
+
+2. Dias_semana
+
+3. Dias_semanas = pd.Series(Dias_semana)
+   Dias_semanas.to_dict()
+
+4. Dias_de_semana = {1:'Lunes',2:'Martes',3:'Miercoles',4:'Jueves',5:'Viernes',6:'Sabado',7:'Domingo'}
+
+5. serie_dias_Semana = pd.Series(Dias_semana)
+   serie_dias_Semana
+
+6. Dias_semana.name = 'SEMANA'
+   Dias_semana
+
+7. Dias_semana.index.name = 'DIAS'
+   Dias_semana
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+CREACION DEL DATAFRAME USANDO UNA LISTA
+
+lst = ['Geeks','For','Geeks','Is','portal','for','Geeks']
+nombres = pd.DataFrame(lst)
+print(nombres)
+
+DICCIONARIO DE DATOS
+
+Drdatos = { "estado": ["Mexico","Mexico","Michoacán","Michoacán"],"año": [2020,2021,2020,2021], "poblacion": [1275,1430,897,1120]}
+
+Dfdatos = pd.DataFrame(Drdatos)
+print(Dfdatos)
+
+OBTENIENDO SERIES DESDE UN DATAFRAME
+Sestados = Dfdatos["estado"]
+Sestados = Dfdatos.estado
+
+OBTENIENDO RENGLONES
+es para renglones individuales
+Dfdatos.loc[1]
+Dfdatos.iloc[1]
+
+OBTENER CONJUNTO DE RENGLONES
+Dfdatos.loc[Dfdatos["año"] == 2020]
+Dfdatos.loc[ [1,2] ]
+
+AGREGANDO/BORRANDO COLUMNAS
+Dfdatos["extension"] = 0 -> Agrega
+
+del Dfdatos["extension"] -> Elimina
+
+Dfdatos.T -> visualizas la posición de los datos
+
+
+-----------------------------------------------------------------------------------------
+PRACTICA
+datos = {2020 : 1500, 2021 : 1000, 2022 : 1250, 2023 : 700, 2024 : 2000, 2025 : 3000}
+1. Dfingresos = {"Año":[2020,2021,2022,2023,2024,2025], "Ingresos":[1500,1000,1250,700,2000,3000]}
+   ingresos_anual = pd.DataFrame(Dfingresos)
+2. Dfingresos
+3. ingresos_anual.loc[(ingresos_anual["Año"] == 2020) & (ingresos_anual["Año"] == 2023)]
+4.Año_ingreso = ingresos_anual["Año"]
+Año_ingreso = ingresos_anual.Año
+
+5.ingreso = ingresos_anual["Ingresos"]
+ingreso = ingresos_anual.Ingresos
+print(ingreso)
+
+-------------------------------------------------------------------------------------------------------
+PRACTICA
+
+df_criptografia = {"Numero":[1,2,3,4,5,6],"Nombre de la herramienta":["OpenSSL","VeraCrypt","GnuPG(GPG)","Boveda de HashiCorp","AxCrypt","Criptomator"],"Caracteristicas clave":["Bibliotecas de cifrado de codigo abierto","Cifrado completo de discos y archivos","Cifrado PGP de codigo abierto","Gestion de secretos-cifrado","Cifrado de archivos facil de usar","Cifrado del almacenamiento en la nube"],"Mejor para":["Desarrolladores-servidores","Estudiantes-uso personal","Correos electronicos-archivos","Empresas-seguridad en la nube","Negocios-uso personal","Usuarios de Dropbox y Google Drive"],"plataforma":["Windows-Linux","Windows-Linux-macOS","Windows-Linux","Nube-Local","Windows-macOS","Windows-Linux-macOS"]}
+df_crip = pd.DataFrame(df_criptografia)

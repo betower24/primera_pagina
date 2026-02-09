@@ -1,0 +1,74 @@
+cali_1p =pd.Series(alumno=["rafa","benja","abraham","briseida","angel","ricardo","emiliano","emanuel","alberto","alex"],cuaderno=["8","8","7","8","8","8","8","8","8","8"],parti=["0.6","0","0.2","0.2","0.2","0.2","0","0","0","0.2"],examen=["1.2","0.9","0.6","0.9","1.5","1.5","1.5","0","1.5","1.5"],proyecto=["3","3","3","3","3","3","3","3","3","3"],asistencia=["1","1","1","1","1","1","1","1","1","1"],califi=["","","","","","","","","",""])
+
+
+
+/////////////////////
+cali_1p =pd.Series(alumno["rafa","benja","abraham","briseida","angel","ricardo","emiliano","emanuel","alberto","alex"],cuaderno=["8","8","7","8","8","8","8","8","8","8"],parti=["0.6","0","0.2","0.2","0.2","0.2","0","0","0","0.2"],examen=["1.2","0.9","0.6","0.9","1.5","1.5","1.5","0","1.5","1.5"],proyecto=["3","3","3","3","3","3","3","3","3","3"],asistencia=["1","1","1","1","1","1","1","1","1","1"],califi=["9","8","8","8","9","8","9","7","9","9"],matricula=["22302001","22302124","23102010","22302098","21302028","22302020","23102037","22302158","22302156","23201444"])
+
+////////
+cali_1p =pd.Series("alumno"=["rafa","benja","abraham","briseida","angel","ricardo","emiliano","emanuel","alberto","alex"],"cuaderno"=["8","8","7","8","8","8","8","8","8","8"],"parti"=["0.6","0","0.2","0.2","0.2","0.2","0","0","0","0.2"],"examen"=["1.2","0.9","0.6","0.9","1.5","1.5","1.5","0","1.5","1.5"],"proyecto"=["3","3","3","3","3","3","3","3","3","3"],"asistencia"=["1","1","1","1","1","1","1","1","1","1"],"califi"=["9","8","8","8","9","8","9","7","9","9"],"matricula"=["22302001","22302124","23102010","22302098","21302028","22302020","23102037","22302158","22302156","23201444"])
+//////////
+cali_1p =pd.Series("alumno":["rafa","benja","abraham","briseida","angel","ricardo","emiliano","emanuel","alberto","alex"],"cuaderno":["8","8","7","8","8","8","8","8","8","8"],"parti":["0.6","0","0.2","0.2","0.2","0.2","0","0","0","0.2"],"examen":["1.2","0.9","0.6","0.9","1.5","1.5","1.5","0","1.5","1.5"],"proyecto":["3","3","3","3","3","3","3","3","3","3"],"asistencia":["1","1","1","1","1","1","1","1","1","1"],"califi":["9","8","8","8","9","8","9","7","9","9"],"matricula":["22302001","22302124","23102010","22302098","21302028","22302020","23102037","22302158","22302156","23201444"])
+
+promedios = pd.Series([95.4,89.15,100.0,92.8],index=["marzo","abril","mayo","junio"])
+
+
+
+
+calificaciones={'primer_parcial':90,'segundo_parcial':80,'tercer_parcial':100}
+
+>>> calificaciones={'primer_parcial':90,'segundo_parcial':80,'tercer_parcial':100}
+>>> Series_calificaciones=pd.Series(calificaciones)
+>>> print(Series_calificaciones)
+primer_parcial      90
+segundo_parcial     80
+tercer_parcial     100
+dtype: int64
+>>> 
+>>> cal_parciales=pd.Series(calificaciones) 
+>>> cal_parciales.to_dict()
+
+
+//////////////////
+datos ={'2020':1500,'2021':1000,'2022':1250,'2023':700,'2024':2000,'2025':3000 }
+
+
+///////
+>>> datos ={'2020':1500,'2021':1000,'2022':1250,'2023':700,'2024':2000,'2025':3000 }
+>>> Series_ingreso=pd.Series(datos)
+>>> datos
+{'2020': 1500, '2021': 1000, '2022': 1250, '2023': 700, '2024': 2000, '2025': 3000}
+>>> ingreso=pd.Series(datos)
+>>> ingreso.to_dict()
+{'2020': 1500, '2021': 1000, '2022': 1250, '2023': 700, '2024': 2000, '2025': 3000}
+>>> 
+Serie.name="datos"
+Serie.index.name='semestre'
+////
+#crea una serie llamada días_semanas
+dias_semanas=pd.Series([1,2,3,4,5],index=["lunes","martes","miercoles","jueves","viernes"])
+
+#2-muestra el contenido de la serie
+dias_semanas
+#3-convierte la serie a directorio,muestra los datos
+sem=pd.Series(dias_semanas)
+ sem.to_dict()
+#4-cambia el formato clave valor de la serie dia_semanas y carga los datos
+dias_semanas={"lunes":1,"martes":2,"miercoles":3,"jueves":4,"viernes":5}
+#5-ahora cambia el diccionario que acabas de cargar a tipo series 
+Series_semanas=pd.Series(dias_semanas)
+6-muestra los datos de la serie
+>>> Series_semanas
+lunes        1
+martes       2
+miercoles    3
+jueves       4
+viernes      5
+dtype: int64
+7- coloca el nombre a la serie días_semanas como semana y muestra los cambios
+Series_semanas.name="semanas"
+>>> Series_semanas
+8-agrega la etiqutea días a la columna index como semanas y muestra los datos
+ Series_semanas.index.name="dias"
+>>> Series_semanas
+9_guarda la practica 
